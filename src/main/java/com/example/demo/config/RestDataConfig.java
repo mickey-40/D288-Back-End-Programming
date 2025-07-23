@@ -1,4 +1,4 @@
-package d
+package com.example.demo.config;
 
 import edu.wgu.d288_backend.entities.*;
 import org.springframework.context.annotation.Configuration;
