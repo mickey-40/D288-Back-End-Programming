@@ -1,7 +1,8 @@
 package com.example.demo.entities;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,18 +26,23 @@ public class Customer {
     @Column(name = "customer_id")
     private Long id;
 
+    @NotBlank(message = "First name is required")
     @Column(name = "customer_first_name")
     private String firstName;
 
+    @NotBlank(message = "Last name is required")
     @Column(name = "customer_last_name")
     private String lastName;
 
+    @Size(min = 5, message = "Address must be at least 5 characters")
     @Column(name = "address")
     private String address;
 
+    @NotBlank(message = "Postal code is required")
     @Column(name = "postal_code")
     private String postal_code;
 
+    @NotBlank(message = "Phone number is required")
     @Column(name = "phone")
     private String phone;
 
