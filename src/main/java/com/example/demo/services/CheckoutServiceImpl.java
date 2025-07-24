@@ -43,21 +43,30 @@ public class CheckoutServiceImpl implements CheckoutService {
 
         // populate cart with cartItems
         Set<CartItem> cartItems = purchase.getCartItems();
-        cartItems.forEach(item -> item.setCart(cart));
-        cartItems.forEach(item -> cart.add(item));
+        cartItems.forEach(item -> {
+            item.setCart(cart);
+            cart.add(item);
+        });
 
 
         // save cart to the database
         cart.setStatus(StatusType.ordered);
-        cartRepository.save(cart);
-//        cartItems.forEach(item -> System.out.println(item));
 
         //populate customer with cart
         Customer customer = purchase.getCustomer();
         customer.add(cart);
 
+//        cartRepository.save(cart);
+//        cartItems.forEach(item -> System.out.println(item));
+
+
+        customer.add(cart); // this associates the cart with the customer
+        System.out.println("Cart ID: " + cart.getId());
+        if (cart.getId() != null && cart.getId() == 0) {
+            cart.setId(null); // Treat as new entity
+        }
         // save customer to the database
-//        customerRepository.save(customer);
+        customerRepository.save(customer);
 
         // return a response
         return new PurchaseResponse(orderTrackingNumber);
